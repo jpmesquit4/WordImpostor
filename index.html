@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo Impostor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div id="setup">
+  <input id="numPlayers" type="number" placeholder="Número de jogadores" />
+  <button onclick="createPlayerInputs()">Continuar</button>
+  <div id="playerInputs"></div>
+</div>
+
+<!-- TELA DE CARTA -->
+<div id="cardScreen" class="hidden">
+  <h2 id="playerName"></h2>
+
+  <div id="card">
+    Segure para ver
+  </div>
+
+  <button onclick="nextPlayer()">Próximo</button>
+</div>
+
+<!-- TELA DE VOTAÇÃO -->
+<div id="votingScreen" class="hidden">
+  <h2 id="votingPlayer"></h2>
+  <div id="voteOptions"></div>
+</div>
+
+<div id="resultScreen" class="hidden">
+  <h2 id="resultText"></h2>
+
+  <button onclick="playAgain()">Jogar novamente</button>
+  <button onclick="newGame()">Novo jogo</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
