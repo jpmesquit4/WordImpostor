@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jogo Impostor</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -20,10 +21,21 @@
   <h2 id="playerName"></h2>
 
   <div id="card">
-    Segure para ver
+
+  <div class="card-inner">
+
+    <div class="card-front">
+      Segure para ver
+    </div>
+
+    <div class="card-back" id="cardBack">
+    </div>
+
   </div>
 
-  <button onclick="nextPlayer()">Próximo</button>
+</div>
+
+  <button class="bt-nextPlayer" onclick="nextPlayer()">Próximo</button>
 </div>
 
 <!-- TELA DE VOTAÇÃO -->

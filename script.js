@@ -101,30 +101,55 @@ const wordPairs = [
 ];
 
 function createPlayerInputs() {
-  const num = document.getElementById("numPlayers").value;
+  const num = parseInt(document.getElementById("numPlayers").value);
   const container = document.getElementById("playerInputs");
+
+  // valida número de jogadores
+  if (!num || num < 2) {
+    alert("Digite uma quantidade válida de jogadores.");
+    return;
+  }
 
   container.innerHTML = "";
 
   for (let i = 0; i < num; i++) {
-    container.innerHTML += `<input placeholder="Jogador ${i+1}" id="player-${i}" />`;
+    container.innerHTML += `
+      <input 
+        placeholder="Jogador ${i + 1}" 
+        id="player-${i}"
+        class="player-input"
+      />
+    `;
   }
 
-  container.innerHTML += `<button onclick="startGame(${num})">Começar</button>`;
+  container.innerHTML += `
+    <button onclick="startGame(${num})">
+      Começar
+    </button>
+  `;
 }
 
 function startGame(num) {
 
-  document.getElementById("setup").classList.add("hidden"); // 👈 força esconder
-
-
   gameState.players = [];
 
   for (let i = 0; i < num; i++) {
-    const name = document.getElementById(`player-${i}`).value;
+
+    const input = document.getElementById(`player-${i}`);
+    const name = input.value.trim();
+
+    // valida nome vazio
+    if (name === "") {
+      alert(`Digite o nome do Jogador ${i + 1}`);
+      input.focus();
+      return;
+    }
+
     gameState.players.push(name);
     gameState.scores[name] = 0;
   }
+
+  document.getElementById("setup").classList.add("hidden");
 
   setupGame();
   showCardScreen();
@@ -160,11 +185,13 @@ function revealWord() {
     word = gameState.words.impostor;
   }
 
-  document.getElementById("card").innerText = word;
+  document.getElementById("cardBack").innerText = word;
+
+  document.getElementById("card").classList.add("flipped");
 }
 
 function hideWord() {
-  document.getElementById("card").innerText = "Segure para ver";
+  document.getElementById("card").classList.remove("flipped");
 }
 
 function nextPlayer() {
@@ -232,7 +259,7 @@ function calculateResults() {
   const resultText = document.getElementById("resultText");
 
   if (parseInt(mostVoted) === gameState.impostorIndex) {
-    resultText.innerText = "Impostor descoberto!";
+    resultText.innerText = "Impostor descoberto! Era: " + gameState.players[gameState.impostorIndex];
   } else {
     const impostor = gameState.players[gameState.impostorIndex];
     resultText.innerText = `Impostor venceu! Era: ${impostor}`;
@@ -279,3 +306,4 @@ card.addEventListener("mouseup", hideWord);
 // Caso o dedo saia da tela
 card.addEventListener("mouseleave", hideWord);
 card.addEventListener("touchcancel", hideWord);
+

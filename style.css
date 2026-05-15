@@ -11,7 +11,19 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #1A191A;
+    background-color: #fcfcfc;
+    min-height: 100vh;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }
 
 #setup {
@@ -26,34 +38,43 @@ body {
 }
 
 #resultText {
-    color: #fcfcfc;
+    color:#1A191A;
+    font-size: 20px !important;
 }
 
-#player-0, #player-1, #player-2, #player-3, #player-4, #player-5, #player-6, #player-7, #player-8,#player-9, #player-10, #numPlayers {
-    width: 100%;
-    padding: 0px 30px;
+.player-input,
+#numPlayers {
+    width: 90%;
     height: 80px;
+
+    padding: 0 30px;
+    margin-top: 10px;
+
     font-size: 18px;
 
-    outline: none;
-    border: 1px solid #fcfcfc;
-    color: #fcfcfc;
+    border: 1px solid #1A191A;
     border-radius: 10px;
-    background-color: transparent;
 
+    outline: none;
 
+    background: transparent;
+    color: #1A191A;
 }
 
-#player-0, #player-1, #player-2, #player-3, #player-4, #player-5, #player-6, #player-7, #player-8,#player-9, #player-10 {
-    margin-top: 10px;
+#playerInputs {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #numPlayers::placeholder {
-    color: #fcfcfc;
+    color:#1A191A;
 }
 
 button {
-    width: 100%;
+    width: 90%;
     height: 70px;
     font-size: 20px;
 
@@ -70,22 +91,116 @@ button {
 
 #playerName {
     text-align: center;
-    color: #fcfcfc;
+    color:#1A191A;
 }
 #votingPlayer {
-    color: #fcfcfc;
+    color:#1A191A;
+}
+
+#cardScreen {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bt-nextPlayer {
+    width: 60%;
+    max-width: 500px;
 }
 
 #card {
     width: 200px;
     height: 300px;
     margin: 20px auto;
-    background: #333;
-    color: white;
+    perspective: 1000px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+#card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+
+    border-radius: 12px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
+
+    text-align: center;
+    padding: 20px;
+
     font-size: 20px;
+    color: white;
+
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background: #333;
+}
+
+.card-back {
+    background: #FFB948;
+    color: #1A191A;
+
+    transform: rotateY(180deg);
+}
+
+#votingPlayer,
+#resultText {
+    font-size: 32px;
+    font-weight: 600;
+    color: #1A191A;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+#voteOptions {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+button {
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: #ff9f1c;
+    transform: scale(1.05);
+}
+
+button:active {
+    background-color: #ff9f1c;
+    transform: scale(1.00);
+}
+
+#resultScreen {
+    width: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
